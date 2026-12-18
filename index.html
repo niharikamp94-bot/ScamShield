@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b4f78">
+  <meta name="description" content="ScamShield helps senior citizens recognize suspicious messages and learn simple online safety habits.">
+  <title>ScamShield – Senior Citizen Scam Protection Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="ScamShield home"><span class="brand-icon">🛡️</span><span>Scam<span class="brand-accent">Shield</span><small data-i18n="tagline">A safer digital life for everyone</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#home" data-i18n="navHome">Home</a><a href="#checker" data-i18n="navChecker">Check a message</a>
+        <a href="#link-check" data-i18n="navLink">Check a link</a><a href="#learn" data-i18n="navLearn">Learn safety</a><a href="#emergency" data-i18n="navHelp">Emergency help</a>
+      </nav>
+      <div class="nav-tools">
+        <label class="sr-only" for="language">Language</label>
+        <select id="language" aria-label="Choose language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option></select>
+        <button class="contrast-btn" id="contrastToggle" type="button" aria-pressed="false" title="Toggle high contrast">◐ <span data-i18n="contrast">Contrast</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR FRIENDLY ONLINE SAFETY COMPANION</span></div>
+          <h1 data-i18n="heroTitle">Stay Safe. Stay Smart. Stop Online Scams.</h1>
+          <p data-i18n="heroText">A suspicious message can happen to anyone. ScamShield helps you spot warning signs and choose a safer next step—in simple language.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#checker" data-i18n="checkMessage">Check a Message <span>→</span></a><a class="btn btn-secondary" href="#learn" data-i18n="learnSafety">Learn Online Safety</a></div>
+          <p class="trust-note">🔒 <span data-i18n="privacyNote">Your checks happen in this browser. Messages are not uploaded or stored.</span></p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="shield-orbit orbit-one"></div><div class="shield-orbit orbit-two"></div><div class="big-shield">🛡️<span>✓</span></div><div class="float-card card-one">✓ <b>Think before you click</b></div><div class="float-card card-two">💚 <b>Pause. Check. Protect.</b></div></div>
+      </div>
+    </section>
+
+    <section class="quick-strip"><div class="container quick-grid"><div><span class="quick-icon">📩</span><span><b data-i18n="quickOne">Check suspicious messages</b><small data-i18n="quickOneSub">SMS, WhatsApp and more</small></span></div><div><span class="quick-icon">🔗</span><span><b data-i18n="quickTwo">Look for link warning signs</b><small data-i18n="quickTwoSub">Without opening the link</small></span></div><div><span class="quick-icon">🧑‍🏫</span><span><b data-i18n="quickThree">Learn at your own pace</b><small data-i18n="quickThreeSub">Simple, practical safety tips</small></span></div></div></section>
+
+    <section class="section" id="checker"><div class="container narrow">
+      <div class="section-heading"><span class="section-kicker" data-i18n="checkerKicker">MESSAGE SAFETY CHECK</span><h2 data-i18n="checkerTitle">Does this message look suspicious?</h2><p data-i18n="checkerText">Paste the message below. ScamShield checks for common warning signs and explains what it finds.</p></div>
+      <div class="tool-card">
+        <label for="messageInput" data-i18n="pasteMessage">Paste SMS or WhatsApp message</label>
+        <textarea id="messageInput" rows="6" placeholder="Example: Your bank account will be blocked today. Share your OTP now to verify..." data-i18n-placeholder="messagePlaceholder"></textarea>
+        <div class="input-meta"><span data-i18n="privateBrowser">🔐 Checked on this device only</span><span id="charCount">0 / 3000</span></div>
+        <div class="button-row"><button class="btn btn-primary" id="analyzeBtn" type="button" data-i18n="analyze">Analyze Message</button><button class="btn btn-quiet" id="clearMessage" type="button" data-i18n="clear">Clear</button><button class="btn btn-quiet" id="speakResult" type="button" disabled>🔊 <span data-i18n="readAloud">Read result aloud</span></button></div>
+        <div id="messageResult" class="result-panel" aria-live="polite" hidden></div>
+        <p class="disclaimer" data-i18n="messageDisclaimer">This is an educational warning tool, not a bank or government verification service. A low-risk result does not prove a message is genuine.</p>
+      </div>
+    </div></section>
+
+    <section class="section section-soft" id="link-check"><div class="container narrow">
+      <div class="section-heading"><span class="section-kicker" data-i18n="linkKicker">LINK SAFETY CHECK</span><h2 data-i18n="linkTitle">Pause before opening a link</h2><p data-i18n="linkText">Paste a URL to inspect its visible structure. ScamShield does not visit the website or confirm whether it is safe.</p></div>
+      <div class="tool-card">
+        <label for="urlInput" data-i18n="pasteUrl">Paste suspicious website link</label>
+        <input id="urlInput" type="text" inputmode="url" autocomplete="off" placeholder="https://example.com/verify" data-i18n-placeholder="urlPlaceholder">
+        <div class="button-row"><button class="btn btn-primary" id="checkUrlBtn" type="button" data-i18n="analyzeLink">Check Link Warning Signs</button><button class="btn btn-quiet" id="clearUrl" type="button" data-i18n="clear">Clear</button></div>
+        <div id="urlResult" class="result-panel" aria-live="polite" hidden></div>
+        <p class="disclaimer" data-i18n="urlDisclaimer">Never enter your password, card details, UPI PIN or OTP on a page opened from an unexpected message.</p>
+      </div>
+    </div></section>
+
+    <section class="section" id="scams"><div class="container">
+      <div class="section-heading"><span class="section-kicker" data-i18n="scamKicker">KNOW THE TRICKS</span><h2 data-i18n="scamTitle">Common online scams</h2><p data-i18n="scamText">Scammers often use fear, excitement or urgency to make people act quickly.</p></div>
+      <div class="scam-grid">
+        <article class="info-card"><span>🔢</span><h3 data-i18n="otpTitle">OTP scams</h3><p data-i18n="otpText">Someone asks you to read out a one-time password. A genuine bank will never ask you to share it.</p><div class="example" data-i18n="otpExample">Example: “Tell me the OTP to stop your account being blocked.”</div></article>
+        <article class="info-card"><span>🏦</span><h3 data-i18n="bankTitle">Bank account scams</h3><p data-i18n="bankText">A caller pretends to be from your bank and asks for your PIN, password or card details.</p><div class="example" data-i18n="bankExample">Example: “Your KYC has expired. Verify now.”</div></article>
+        <article class="info-card"><span>🎁</span><h3 data-i18n="lotteryTitle">Fake lottery messages</h3><p data-i18n="lotteryText">A message claims you won a prize but asks you to pay a fee first.</p><div class="example" data-i18n="lotteryExample">Example: “You won ₹10 lakh. Pay a release charge.”</div></article>
+        <article class="info-card"><span>💸</span><h3 data-i18n="upiTitle">UPI payment scams</h3><p data-i18n="upiText">A fraudster may ask you to scan a QR code or enter your UPI PIN to receive money. You do not enter a PIN to receive money.</p><div class="example" data-i18n="upiExample">Example: “Scan this QR to get your refund.”</div></article>
+        <article class="info-card"><span>💼</span><h3 data-i18n="jobTitle">Fake job offers</h3><p data-i18n="jobText">A fake recruiter promises easy income and asks for registration or training fees.</p><div class="example" data-i18n="jobExample">Example: “Earn ₹5,000 daily. Pay a joining fee.”</div></article>
+        <article class="info-card"><span>👤</span><h3 data-i18n="whatsappTitle">WhatsApp impersonation</h3><p data-i18n="whatsappText">Someone pretends to be a family member or friend and urgently asks for money.</p><div class="example" data-i18n="whatsappExample">Example: “I lost my phone. Send money to this number.”</div></article>
+        <article class="info-card"><span>🎣</span><h3 data-i18n="phishingTitle">Phishing links</h3><p data-i18n="phishingText">A fake website copies a trusted brand to steal login or payment details.</p><div class="example" data-i18n="phishingExample">Example: “Click here to update your bank account.”</div></article>
+      </div>
+    </div></section>
+
+    <section class="section section-soft" id="learn"><div class="container">
+      <div class="section-heading"><span class="section-kicker" data-i18n="learnKicker">SMALL HABITS, BIG PROTECTION</span><h2 data-i18n="learnTitle">Six safety rules to remember</h2><p data-i18n="learnText">Take your time. It is always okay to stop and ask someone you trust.</p></div>
+      <div class="tips-grid">
+        <div class="tip"><span>🔐</span><div><h3 data-i18n="tip1Title">Keep OTPs and PINs private</h3><p data-i18n="tip1Text">Never share your OTP, UPI PIN, ATM PIN or banking password with anyone.</p></div></div>
+        <div class="tip"><span>🔗</span><div><h3 data-i18n="tip2Title">Avoid unknown payment links</h3><p data-i18n="tip2Text">Do not tap unexpected links or download unknown apps sent by strangers.</p></div></div>
+        <div class="tip"><span>📞</span><div><h3 data-i18n="tip3Title">Verify callers independently</h3><p data-i18n="tip3Text">Hang up and call your bank using the number on its official website or card.</p></div></div>
+        <div class="tip"><span>🎁</span><div><h3 data-i18n="tip4Title">Be careful with free rewards</h3><p data-i18n="tip4Text">Treat surprise prizes, refunds and “limited time” offers with caution.</p></div></div>
+        <div class="tip"><span>🧑‍🤝‍🧑</span><div><h3 data-i18n="tip5Title">Check with someone you trust</h3><p data-i18n="tip5Text">Before sending money, confirm the request by calling the person on a known number.</p></div></div>
+        <div class="tip"><span>🏦</span><div><h3 data-i18n="tip6Title">Use official contact details</h3><p data-i18n="tip6Text">Contact your bank through its official app, website or printed documents.</p></div></div>
+      </div>
+    </div></section>
+
+    <section class="emergency-section" id="emergency"><div class="container emergency-grid">
+      <div><span class="section-kicker light" data-i18n="emergencyKicker">ACT QUICKLY, STAY CALM</span><h2 data-i18n="emergencyTitle">Think you have been scammed?</h2><p data-i18n="emergencyText">Do not feel ashamed. Report it quickly and ask your bank for help.</p>
+        <div class="helpline"><small data-i18n="helplineLabel">INDIA NATIONAL CYBER CRIME HELPLINE</small><a href="tel:1930">1930</a><span data-i18n="helplineSub">Call 1930 as soon as possible if money has been lost.</span></div>
+        <a class="btn btn-white" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-i18n="reportOnline">Report at cybercrime.gov.in ↗</a>
+      </div>
+      <div class="steps-card"><h3 data-i18n="stepsTitle">What to do now</h3><ol><li data-i18n="step1">Call 1930 immediately if you made a fraudulent payment.</li><li data-i18n="step2">Contact your bank using its official number. Ask them to block or secure your account, card or UPI.</li><li data-i18n="step3">Save messages, phone numbers, transaction IDs and screenshots. Do not delete evidence.</li><li data-i18n="step4">Report the incident at cybercrime.gov.in and follow the instructions.</li><li data-i18n="step5">Change affected passwords from a trusted device. Never share a new OTP or PIN.</li></ol><p class="small-note" data-i18n="emergencyNote">If you are in immediate danger, contact local emergency services. Do not pay anyone who promises to recover your money for a fee.</p></div>
+    </div></section>
+  </main>
+
+  <footer><div class="container footer-wrap"><a class="brand footer-brand" href="#home">🛡️ Scam<span class="brand-accent">Shield</span></a><p data-i18n="footerText">Helping everyone make safer digital choices.</p><small>© 2026 ScamShield · <span data-i18n="footerDisclaimer">Educational tool only. Not an official government or bank service.</span></small></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
